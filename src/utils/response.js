@@ -1,14 +1,15 @@
 import z from 'zod'
 
-const apiResponse = ({ res, status, message, data }) => {
+const apiResponse = ({ res, status, message, data, errors }) => {
   return res.status(status).json({
     meta: {
       status,
       message,
     },
-    data,
-  })
-}
+    ...(data !== undefined && { data }),
+    ...(errors !== undefined && { errors }),
+  });
+};
 
 const apiResponseValidation = ({ res, status = 422, message = 'Validation error', errors }) => {
   return res.status(status).json({
